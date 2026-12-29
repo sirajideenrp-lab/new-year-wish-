@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year da Rishi ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Great+Vibes&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Outfit', system-ui, sans-serif;
+      color: #f8fafc;
+      text-align: center;
+      background: #040615;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated Galaxy Layer */
+    .galaxy-bg {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(168, 85, 247, 0.42), transparent 45%),
+        radial-gradient(circle at 82% 24%, rgba(56, 189, 248, 0.36), transparent 48%),
+        radial-gradient(circle at 50% 85%, rgba(244, 63, 94, 0.25), transparent 55%),
+        linear-gradient(180deg, #05081d 0%, #0b102d 55%, #040614 100%);
+      animation: galaxyShift 14s ease-in-out infinite alternate;
+      z-index: -3;
+      pointer-events: none;
+    }
+    @keyframes galaxyShift {
+      from { filter: hue-rotate(0deg) brightness(0.98); }
+      to { filter: hue-rotate(26deg) brightness(1.14); }
+    }
+    #starCanvas, #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #starCanvas { z-index: -2; }
+    #fxCanvas { z-index: 90; }
+
+    /* Creative Floating Vinyl Music Player */
+    .music-pill {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 98;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      border-radius: 999px;
+      padding: 7px 14px 7px 8px;
+      color: #fef08a;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .music-pill:hover { transform: scale(1.05); border-color: #fde047; }
+    .disc {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fbbf24 0 22%, #0f172a 24% 62%, #334155 64% 100%);
+      border: 1px solid rgba(255,255,255,0.35);
+      display: grid;
+      place-items: center;
+    }
+    .disc::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff;
+    }
+    .music-pill.playing .disc { animation: spinDisc 2.6s linear infinite; }
+    @keyframes spinDisc { to { transform: rotate(360deg); } }
+
+    .eq {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+    .eq i {
+      display: block;
+      width: 3px;
+      height: 4px;
+      background: #fde047;
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+    .music-pill.playing .eq i:nth-child(1) { animation: eqBar 0.7s ease-in-out infinite alternate; }
+    .music-pill.playing .eq i:nth-child(2) { animation: eqBar 0.55s ease-in-out infinite alternate 0.15s; }
+    .music-pill.playing .eq i:nth-child(3) { animation: eqBar 0.8s ease-in-out infinite alternate 0.3s; }
+    @keyframes eqBar {
+      from { height: 4px; }
+      to { height: 14px; }
+    }
+
+    /* Bright Glitter Typography */
+    .glitter-text {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 800;
+      background: linear-gradient(120deg, #fff6cc 0%, #fde047 22%, #ffffff 42%, #38bdf8 64%, #f472b6 82%, #fff6cc 100%);
+      background-size: 260% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: glitterShine 4.5s linear infinite;
+      filter: drop-shadow(0 0 14px rgba(253, 224, 71, 0.32));
+    }
+    @keyframes glitterShine {
+      to { background-position: 260% center; }
+    }
+
+    .script-name {
+      font-family: 'Great Vibes', Georgia, serif;
+      font-weight: 400;
+      background: linear-gradient(90deg, #fef08a, #ffffff, #7dd3fc, #f9a8d4);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: glitterShine 5s linear infinite;
+      filter: drop-shadow(0 0 16px rgba(125, 211, 252, 0.45));
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 68px 16px 96px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Hero with rishi.jpg background + glass card + floating Eagle */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      min-height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 36px 24px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.58);
+      background: url("rishi.jpg") center / cover no-repeat;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(4, 7, 22, 0.45), rgba(4, 7, 22, 0.14));
+      pointer-events: none;
+    }
+    .hero-glass {
+      position: relative;
+      z-index: 2;
+      max-width: 450px;
+      text-align: left;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 22px;
+      padding: 26px 24px;
+    }
+    .hero-glass h1 {
+      margin: 8px 0 10px;
+      line-height: 1.1;
+      font-size: clamp(1.9rem, 5vw, 2.8rem);
+    }
+    .hero-glass h1 .script-name {
+      display: block;
+      font-size: clamp(2.8rem, 7vw, 4.1rem);
+      line-height: 1.05;
+      margin-top: 4px;
+    }
+
+    /* Eagle Badge (replacing Owl) */
+    .eagle-badge {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      z-index: 3;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      display: grid;
+      place-items: center;
+      font-size: 32px;
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.35);
+      animation: eagleFloat 3.2s ease-in-out infinite;
+      cursor: pointer;
+    }
+    @keyframes eagleFloat {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+
+    /* Glass Cards */
+    .glass {
+      position: relative;
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 24px;
+      padding: 28px 22px;
+      margin: 28px 0;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .glass:hover { border-color: rgba(253, 224, 71, 0.55); }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #fde047;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    h2 { font-size: clamp(1.45rem, 4vw, 2.15rem); margin: 6px 0 10px; }
+    .sub {
+      color: #f1f5f9;
+      line-height: 1.8;
+      margin: 10px auto 0;
+      max-width: 660px;
+      font-size: 1.02rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 0;
+      background: linear-gradient(135deg, #fde047, #f97316);
+      color: #090d16;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      margin: 12px 6px 0;
+      box-shadow: 0 8px 22px rgba(249, 115, 22, 0.35);
+    }
+
+    /* Interactive / Touch-moving Photos */
+    .tilt-box {
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      cursor: pointer;
+    }
+    .tilt-box.active-move {
+      box-shadow: 0 18px 36px rgba(56, 189, 248, 0.38);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .grid-3 img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+    }
+    .photo {
+      width: 100%;
+      max-height: 380px;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+      margin: 14px auto;
+    }
+
+    /* Resolution Cards */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .mini {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 14px 12px;
+    }
+    .mini strong { display: block; color: #fde047; margin-bottom: 6px; }
+    .mini span { font-size: 0.9rem; color: #e2e8f0; line-height: 1.45; }
+
+    /* Letter Card */
+    .letter {
+      background: rgba(248, 250, 252, 0.96);
+      color: #0f172a;
+      border-radius: 26px;
+      padding: 36px 26px;
+      margin: 30px 0;
+      text-align: left;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .letter .tag { color: #475569; text-align: center; display: block; }
+    .letter h3 {
+      font-family: 'Great Vibes', Georgia, serif;
+      font-size: 2.7rem;
+      font-weight: 400;
+      margin: 6px 0 14px;
+      color: #1e293b;
+    }
+    .letter p { line-height: 1.85; margin: 0 0 14px; font-size: 1.02rem; }
+    .sign {
+      text-align: right;
+      font-family: 'Great Vibes', Georgia, serif;
+      font-size: 2rem;
+      color: #0f172a;
+      margin-top: 18px;
+    }
+
+    /* Final Section */
+    .final-section {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      margin-top: 32px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: url("finale-bg.jpg") center / cover no-repeat;
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.58);
+    }
+    .final-overlay {
+      background: linear-gradient(90deg, rgba(6, 12, 30, 0.5), rgba(6, 12, 30, 0.85), rgba(6, 12, 30, 0.5));
+      padding: 52px 22px;
+    }
+    .final-title {
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      line-height: 1.08;
+      margin: 8px 0 10px;
+    }
+    .final-title .script-name {
+      display: block;
+      font-size: clamp(3rem, 8vw, 4.6rem);
+      margin-top: 4px;
+    }
+    .love-by {
+      font-family: 'Great Vibes', Georgia, serif;
+      font-size: 2.2rem;
+      color: #fef08a;
+      text-shadow: 0 0 16px rgba(254, 240, 138, 0.55);
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="galaxy-bg"></div>
+  <canvas id="starCanvas"></canvas>
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Creative Vinyl Music Player -->
+  <button class="music-pill" id="musicBtn" aria-label="Toggle Music">
+    <span class="disc"></span>
+    <span class="eq"><i></i><i></i><i></i></span>
+    <span id="musicLabel">Play Vibe</span>
+  </button>
+  <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+
+  <main id="top" class="wrap">
+    <!-- 1. Hero with Eagle & rishi.jpg -->
+    <section class="hero">
+      <div class="hero-glass">
+        <span class="tag">✦ A GALAXY NEW YEAR FOR</span>
+        <h1>
+          <span class="glitter-text">Happy New Year</span>
+          <span class="script-name">da Rishikesh</span>
+        </h1>
+        <!-- 📝 உங்க Hero டெக்ஸ்ட்டை இங்க மாத்திக்கோங்க -->
+        <p class="sub">
+          2026-ல நம்ம சேர்ந்து உருவாக்குன நினைவுகளோட, 2027-க்கு ஒரு ஸ்பெஷல் நட்பு வாழ்த்து ✨
+        </p>
+        <a class="btn" href="#crackers">Make a Resolution →</a>
+      </div>
+      <div class="eagle-badge" title="Eagle Spirit" id="eagleBtn">🦅</div>
+    </section>
+
+    <!-- 2. New Year Crackers & Resolutions -->
+    <section id="crackers" class="glass">
+      <span class="tag">NEW YEAR CRACKERS</span>
+      <h2 class="glitter-text">Make a Resolution &amp; Burst Crackers 🎆</h2>
+      <p class="sub">கீழே இருக்கிற பட்டனையோ ஈகிளையோ தொட்டு 2027 கிராக்கர்ஸை வெடிக்க வை!</p>
+      <button class="btn" id="crackerBtn">🧨 Burst 2027 Crackers</button>
+
+      <div class="grid-4">
+        <div class="mini"><strong>More Growth</strong><span>புதிய இலக்குகள் &amp; தெளிவான முடிவுகள்.</span></div>
+        <div class="mini"><strong>More Laughs</strong><span>நம்ம random jokes &amp; stress-free நாட்கள்.</span></div>
+        <div class="mini"><strong>More Trips</strong><span>புதிய இடங்கள், மறக்க முடியாத பயணங்கள்.</span></div>
+        <div class="mini"><strong>More Peace</strong><span>உனக்கு பிடிச்ச மனிதர்களோட நிம்மதி.</span></div>
+      </div>
+    </section>
+
+    <!-- 3. Movies (3 Photos) -->
+    <section class="glass">
+      <span class="tag">01 • MOVIES</span>
+      <h2 class="glitter-text">Movies &amp; Vibes</h2>
+      <div class="grid-3">
+        <img class="tilt-box" src="movie1.jpg" alt="Movie 1" onerror="this.style.display='none'" />
+        <img class="tilt-box" src="movie2.jpg" alt="Movie 2" onerror="this.style.display='none'" />
+        <img class="tilt-box" src="movie3.jpg" alt="Movie 3" onerror="this.style.display='none'" />
+      </div>
+      <!-- 📝 உங்க Movies டெக்ஸ்ட் -->
+      <p class="sub">
+        Intha movies-ku lam enna kootittu poga nee evlo paadu patta nu enakku nalla theriyum. 2027-layum namma ipdiye neraya padangalukku povom da Rishikesh.
+      </p>
+    </section>
+
+    <!-- 4. Park -->
+    <section class="glass">
+      <span class="tag">02 • PARK</span>
+      <h2 class="glitter-text">Park Memories</h2>
+      <img class="photo tilt-box" src="park.jpg" alt="Park" onerror="this.style.display='none'" />
+      <!-- 📝 உங்க Park டெக்ஸ்ட் -->
+      <p class="sub">
+        Namma park-ku ponathu, photo eduthukittathu, Mandi saappida ponathu — ellame semma jolly-a irunthuchu.
+      </p>
+    </section>
+
+    <!-- 5. Moracity -->
+    <section class="glass">
+      <span class="tag">03 • MORACITY</span>
+      <h2 class="glitter-text">Moracity Outing</h2>
+      <img class="photo tilt-box" src="moracity.jpg" alt="Moracity" onerror="this.style.display='none'" />
+      <!-- 📝 உங்க Moracity டெக்ஸ்ட் -->
+      <p class="sub">
+        Namma Moracity trip oru full koothu-thaan. Varum kaalangal-la periya theme parks-kkum namma ipdiye sernthu povom.
+      </p>
+    </section>
+
+    <!-- 6. School -->
+    <section class="glass">
+      <span class="tag">04 • SCHOOL</span>
+      <h2 class="glitter-text">School Days</h2>
+      <img class="photo tilt-box" src="school.jpg" alt="School" onerror="this.style.display='none'" />
+      <!-- 📝 உங்க School டெக்ஸ்ட் -->
+      <p class="sub">
+        8th-la aarambichu 12th varai namma katha start aana edam. Eppovum ithe maari nalla friends-a iruppom.
+      </p>
+    </section>
+
+    <!-- 7. Note For You -->
+    <article class="letter">
+      <span class="tag">A NOTE FOR YOU</span>
+      <h3>Dear Rishikesh,</h3>
+      <!-- 📝 உங்க Note For You கடிதம் -->
+      <p>
+        Another year, another chapter — இந்த 2026-ல நம்ம சிரிச்சதும், சண்டை போட்டதும், அப்புறம் ஒண்ணா சேர்ந்து நின்னதும் எல்லாமே ஸ்பெஷல்.
+      </p>
+      <p>
+        2027-ல உனக்கு பிடிச்ச மாதிரி நல்ல மனிதர்கள் சுத்தி இருக்கணும், எல்லா கனவுகளும் கைகூடணும். எப்பவும் இப்படியே நல்ல நண்பர்களா இருப்போம்.
+      </p>
+      <div class="sign">— Soda Putti ❤️</div>
+    </article>
+
+    <!-- 8. Final Section with Glitter Text & With love of Siraj -->
+    <section id="finale" class="final-section">
+      <div class="final-overlay">
+        <span class="tag">✦ THE FINAL CHAPTER ✦</span>
+        <div class="final-title">
+          <span class="glitter-text">Happy New Year</span>
+          <span class="script-name">Rishikesh</span>
+        </div>
+        <img class="photo tilt-box" src="us.jpg" alt="Rishi and Siraj" onerror="this.style.display='none'" />
+        <!-- 📝 உங்க புது Final டெக்ஸ்ட் -->
+        <p class="sub">
+          2027 உனக்கு எல்லா வெற்றியையும், சிரிப்பையும், நிம்மதியையும் தரட்டும்!
+        </p>
+        <div class="love-by">With love of Siraj</div>
+        <a class="btn" href="#top">↻ Replay the Magic</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Creative Vinyl Music Player
+    const musicBtn = document.getElementById('musicBtn');
+    const musicLabel = document.getElementById('musicLabel');
+    const bgMusic = document.getElementById('bgMusic');
+    let playing = false;
+
+    musicBtn.addEventListener('click', () => {
+      if (!playing) {
+        bgMusic.play().then(() => {
+          playing = true;
+          musicBtn.classList.add('playing');
+          musicLabel.textContent = 'Playing';
+        }).catch(() => {});
+      } else {
+        bgMusic.pause();
+        playing = false;
+        musicBtn.classList.remove('playing');
+        musicLabel.textContent = 'Paused';
+      }
+    });
+
+    // Touch / Hover 3D movement on photos
+    document.querySelectorAll('.tilt-box').forEach((el) => {
+      function move(clientX, clientY) {
+        const r = el.getBoundingClientRect();
+        const x = (clientX - r.left) / r.width - 0.5;
+        const y = (clientY - r.top) / r.height - 0.5;
+        el.classList.add('active-move');
+        el.style.transform = `perspective(700px) rotateX(${(-y * 14).toFixed(1)}deg) rotateY(${(x * 14).toFixed(1)}deg) scale(1.04)`;
+      }
+      function reset() {
+        el.classList.remove('active-move');
+        el.style.transform = 'perspective(700px) rotateX(0deg) rotateY(0deg) scale(1)';
+      }
+      el.addEventListener('pointermove', (e) => move(e.clientX, e.clientY));
+      el.addEventListener('pointerdown', (e) => move(e.clientX, e.clientY));
+      el.addEventListener('pointerleave', reset);
+      el.addEventListener('pointerup', reset);
+    });
+
+    // Galaxy Stars + Crackers Canvas
+    const sc = document.getElementById('starCanvas');
+    const sctx = sc.getContext('2d');
+    const fx = document.getElementById('fxCanvas');
+    const fctx = fx.getContext('2d');
+    let stars = [];
+    const sparks = [];
+
+    function resizeCanvases() {
+      sc.width = fx.width = window.innerWidth;
+      sc.height = fx.height = window.innerHeight;
+      stars = Array.from({ length: 150 }, () => ({
+        x: Math.random() * sc.width,
+        y: Math.random() * sc.height,
+        r: Math.random() * 1.9 + 0.4,
+        v: Math.random() * 0.42 + 0.1
+      }));
+    }
+
+    function burst(cx, cy) {
+      const colors = ['#fde047', '#f43f5e', '#38bdf8', '#c084fc', '#34d399', '#ffffff'];
+      for (let i = 0; i < 75; i++) {
+        const angle = (Math.PI * 2 * i) / 75 + Math.random() * 0.25;
+        const speed = Math.random() * 5.8 + 1.5;
+        sparks.push({
+          x: cx, y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          color: colors[i % colors.length]
+        });
+      }
+    }
+
+    document.getElementById('crackerBtn').addEventListener('click', () => {
+      const w = fx.width, h = fx.height;
+      burst(w * 0.25, h * 0.35);
+      burst(w * 0.75, h * 0.3);
+      burst(w * 0.5, h * 0.45);
+    });
+    document.getElementById('eagleBtn').addEventListener('click', (e) => {
+      burst(e.clientX, e.clientY);
+    });
+
+    function loop() {
+      sctx.clearRect(0, 0, sc.width, sc.height);
+      sctx.fillStyle = 'rgba(255,255,255,0.9)';
+      stars.forEach((st) => {
+        st.y += st.v;
+        if (st.y > sc.height) { st.y = 0; st.x = Math.random() * sc.width; }
+        sctx.beginPath();
+        sctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        sctx.fill();
+      });
+
+      fctx.clearRect(0, 0, fx.width, fx.height);
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const p = sparks[i];
+        p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.life -= 0.017;
+        if (p.life <= 0) { sparks.splice(i, 1); continue; }
+        fctx.globalAlpha = Math.max(0, p.life);
+        fctx.fillStyle = p.color;
+        fctx.beginPath();
+        fctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
+        fctx.fill();
+      }
+      fctx.globalAlpha = 1;
+      requestAnimationFrame(loop);
+    }
+
+    window.addEventListener('resize', resizeCanvases);
+    resizeCanvases();
+    loop();
+  </script>
+</body>
+</html>
